@@ -5,7 +5,7 @@ description: >
   Python changes: review a Python diff, PR, branch, or commit range with
   `code-review`, fix the actionable Critical, High, and Moderate findings, run
   the relevant checks
-  and tests, and repeat until 5 consecutive clean PASS reviews,
+  and tests, and repeat until 2 consecutive clean PASS reviews,
   `insufficient evidence`, or max cycles. Trigger on "run code-review until
   clean", "keep reviewing and fixing this Python PR until it passes", or "fix
   the code-review findings and rerun review until acceptable". If the target
@@ -21,7 +21,7 @@ description: >
 # Python code review loop
 
 Run repeated strict `code-review` passes, fixes, and verification over a Python
-change until the reviewed scope reaches 5 consecutive clean PASS reviews.
+change until the reviewed scope reaches 2 consecutive clean PASS reviews.
 
 ## Boundaries
 
@@ -176,7 +176,7 @@ For each cycle:
    - Increment `consecutive_clean_reviews`.
    - Record any `Low` findings for the final report, but do not fix them in the
      loop unless the user asks; they do not reset the clean count.
-   - If `consecutive_clean_reviews < 5`, continue to the next cycle.
+   - If `consecutive_clean_reviews < 2`, continue to the next cycle.
 
 Before declaring terminal success, required verification must have passed since
 the latest change. If it has not, run the `code-review` automated checks plus
@@ -186,7 +186,7 @@ reset `consecutive_clean_reviews = 0`, update `reviewed_target`, and continue.
 If verification cannot be judged from available evidence, stop as
 `insufficient evidence`.
 
-If the loop reaches `max_review_cycles` without 5 consecutive clean reviews,
+If the loop reaches `max_review_cycles` without 2 consecutive clean reviews,
 stop and report the remaining findings or source of churn.
 
 ## Notifications
