@@ -41,7 +41,7 @@ Systematic code review with actionable feedback organized by severity.
 | Level | Definition | Action |
 |-------|------------|--------|
 | Critical | Security flaws, data loss, breaking changes | Blocks merge |
-| High | Resource leaks, wrong layer, N+1 queries | Fix before merge |
+| High | Resource leaks, wrong layer, N+1 queries, undocumented decisions | Fix before merge |
 | Moderate | Missing tests, complexity >10, swallowed exceptions | Should address |
 | Low | Style beyond linter, minor refactoring | Optional |
 
@@ -69,6 +69,33 @@ Apply these checklists to changed files:
 
 7. **Consistency** - Code-docs sync, signature matches
    - See [references/consistency.md](references/consistency.md)
+
+8. **Decisions** - Every choice the diff makes is settled in the task spec or
+   an ADR with its alternatives
+   - See "Decisions: shift left, never assume" below
+
+## Decisions: shift left, never assume
+
+The user makes every decision the work needs, and makes it while the tasks are
+created. Implementation, review, testing and shipping never choose.
+
+- A decision is any choice between ways the work could go: a behaviour, a
+  value, size or limit, a default, an interface, a placement, a process step,
+  or what a rule covers. Filling in a value the task spec does not give is a
+  decision.
+- A decision is settled only when the user has made it and it is written down:
+  in the task spec, and, when it falls within the scope of an ADR (the
+  repository's decision records), in the ADR text with the alternatives
+  considered, the trade-offs of each and why it was chosen over them.
+- Here: report every decision the diff embodies that the task spec or ADR does
+  not settle (an undocumented decision) as `High`, so `Status` cannot be
+  `PASS`, even when the choice looks right. Its fix is the user's decision
+  recorded in the ADR, never the author's or the reviewer's choice.
+- A choice you are about to make that no ADR records with its alternatives is
+  evidence that you must stop and ask, even when it looks obvious or safe.
+- Ask with the decision, the options, the trade-offs of each and a
+  recommendation. The answer goes into the ADR and the task spec before the
+  work that depends on it continues.
 
 ## Output Format
 
